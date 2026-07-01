@@ -1,0 +1,25 @@
+[build]
+  command = "pnpm build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  PNPM_VERSION = "9"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/netease/*"
+  to = "http://localhost:3000/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/cache/*"
+  to = "http://localhost:8000/api/cache/:splat"
+  status = 200
+  force = true
